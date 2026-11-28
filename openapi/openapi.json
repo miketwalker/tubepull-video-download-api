@@ -1,0 +1,1089 @@
+{
+    "openapi": "3.1.0",
+    "info": {
+        "title": "TubePull Developer API",
+        "version": "1.0.0",
+        "summary": "Turn a public video or audio URL into a finished MP4 or MP3 file on a signed download link.",
+        "description": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, Reddit, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 50 metadata calls / month. No downloads or overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.",
+        "termsOfService": "https://tubepull.com/legal/terms",
+        "contact": {
+            "name": "TubePull",
+            "url": "https://tubepull.com/contact"
+        }
+    },
+    "externalDocs": {
+        "description": "API reference",
+        "url": "https://tubepull.com/developers/docs"
+    },
+    "servers": [
+        {
+            "url": "https://tubepull.com/api/v1"
+        }
+    ],
+    "security": [
+        {
+            "bearerAuth": []
+        }
+    ],
+    "tags": [
+        {
+            "name": "Video",
+            "description": "Metadata, download jobs and job status."
+        },
+        {
+            "name": "Account",
+            "description": "Credits and API keys."
+        }
+    ],
+    "paths": {
+        "/video/metadata": {
+            "get": {
+                "tags": [
+                    "Video"
+                ],
+                "operationId": "getVideoMetadata",
+                "summary": "Read title, duration, thumbnail and the quality ladder for a URL",
+                "description": "Consumes one metadata credit. No file is fetched. Unsupported URLs are rejected before a credit is spent.",
+                "parameters": [
+                    {
+                        "name": "url",
+                        "in": "query",
+                        "required": true,
+                        "description": "Public URL of a single video, post, clip or track.",
+                        "schema": {
+                            "type": "string",
+                            "format": "uri"
+                        },
+                        "example": "https://www.tiktok.com/@user/video/7123456789012345678"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Metadata for the URL.",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "$ref": "#/components/headers/X-RateLimit-Limit"
+                            },
+                            "X-RateLimit-Remaining": {
+                                "$ref": "#/components/headers/X-RateLimit-Remaining"
+                            },
+                            "X-RateLimit-Reset": {
+                                "$ref": "#/components/headers/X-RateLimit-Reset"
+                            },
+                            "X-Credits-Remaining": {
+                                "$ref": "#/components/headers/X-Credits-Remaining"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "success",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "success": {
+                                            "const": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Metadata"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_request` (missing url) or `unsupported_platform` (URL not accepted; message explains why).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "402": {
+                        "description": "`metadata_quota_exceeded`: monthly metadata allowance used up.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    },
+                    "451": {
+                        "$ref": "#/components/responses/ContentBlocked"
+                    },
+                    "502": {
+                        "description": "`metadata_unavailable`: the source could not be read right now.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/video/download": {
+            "post": {
+                "tags": [
+                    "Video"
+                ],
+                "operationId": "queueVideoDownload",
+                "summary": "Queue a download job",
+                "description": "Consumes one download credit when the job is queued. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DownloadRequest"
+                            },
+                            "example": {
+                                "url": "https://www.reddit.com/r/videos/comments/abc123/some_title/",
+                                "format": "video",
+                                "quality": "1080"
+                            }
+                        },
+                        "application/x-www-form-urlencoded": {
+                            "schema": {
+                                "$ref": "#/components/schemas/DownloadRequest"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "202": {
+                        "description": "Job queued. Poll `/video/status` with `request_token`.",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "$ref": "#/components/headers/X-RateLimit-Limit"
+                            },
+                            "X-RateLimit-Remaining": {
+                                "$ref": "#/components/headers/X-RateLimit-Remaining"
+                            },
+                            "X-RateLimit-Reset": {
+                                "$ref": "#/components/headers/X-RateLimit-Reset"
+                            },
+                            "X-Credits-Remaining": {
+                                "$ref": "#/components/headers/X-Credits-Remaining"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "success",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "success": {
+                                            "const": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/DownloadQueued"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_request` (missing url) or `unsupported_platform` (URL not accepted; message explains why). No credit is spent.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "402": {
+                        "description": "`download_quota_exceeded` (allowance used up, no overage on this plan) or `hard_cap_reached` (account overage cap reached).",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    },
+                    "451": {
+                        "$ref": "#/components/responses/ContentBlocked"
+                    },
+                    "502": {
+                        "description": "`enqueue_failed`: the job could not be queued; retry.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/video/status": {
+            "get": {
+                "tags": [
+                    "Video"
+                ],
+                "operationId": "getVideoStatus",
+                "summary": "Poll a download job",
+                "description": "Free to call. Returns `queued`, `claimed` or `running` while the job runs, `done` with a signed `download_url`, or `failed` with an error bucket and message.",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "required": true,
+                        "description": "`request_token` from `POST /video/download`.",
+                        "schema": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{32}$"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Current job state.",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "$ref": "#/components/headers/X-RateLimit-Limit"
+                            },
+                            "X-RateLimit-Remaining": {
+                                "$ref": "#/components/headers/X-RateLimit-Remaining"
+                            },
+                            "X-RateLimit-Reset": {
+                                "$ref": "#/components/headers/X-RateLimit-Reset"
+                            },
+                            "X-Credits-Remaining": {
+                                "$ref": "#/components/headers/X-Credits-Remaining"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "success",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "success": {
+                                            "const": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/JobStatus"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "`invalid_request`: missing or malformed token.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "404": {
+                        "description": "`not_found`: no job with that token for this account.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    },
+                    "451": {
+                        "$ref": "#/components/responses/ContentBlocked"
+                    },
+                    "502": {
+                        "description": "`delivery_failed`: the file is no longer available; request a fresh download.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/credits": {
+            "get": {
+                "tags": [
+                    "Account"
+                ],
+                "operationId": "getCredits",
+                "summary": "Current billing-period allowance and usage",
+                "description": "Does not consume a credit.",
+                "responses": {
+                    "200": {
+                        "description": "Plan, allowances, usage and period window.",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "$ref": "#/components/headers/X-RateLimit-Limit"
+                            },
+                            "X-RateLimit-Remaining": {
+                                "$ref": "#/components/headers/X-RateLimit-Remaining"
+                            },
+                            "X-RateLimit-Reset": {
+                                "$ref": "#/components/headers/X-RateLimit-Reset"
+                            },
+                            "X-Credits-Remaining": {
+                                "$ref": "#/components/headers/X-Credits-Remaining"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "success",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "success": {
+                                            "const": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/Credits"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    }
+                }
+            }
+        },
+        "/auth/key": {
+            "post": {
+                "tags": [
+                    "Account"
+                ],
+                "operationId": "createApiKey",
+                "summary": "Create another API key for this account",
+                "description": "Requires an existing valid key. The raw key is returned once and never stored.",
+                "requestBody": {
+                    "required": false,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "label": {
+                                        "type": "string",
+                                        "maxLength": 100,
+                                        "description": "Optional; longer values are truncated to 100 characters."
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Key created.",
+                        "headers": {
+                            "X-RateLimit-Limit": {
+                                "$ref": "#/components/headers/X-RateLimit-Limit"
+                            },
+                            "X-RateLimit-Remaining": {
+                                "$ref": "#/components/headers/X-RateLimit-Remaining"
+                            },
+                            "X-RateLimit-Reset": {
+                                "$ref": "#/components/headers/X-RateLimit-Reset"
+                            },
+                            "X-Credits-Remaining": {
+                                "$ref": "#/components/headers/X-Credits-Remaining"
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "required": [
+                                        "success",
+                                        "data"
+                                    ],
+                                    "properties": {
+                                        "success": {
+                                            "const": true
+                                        },
+                                        "data": {
+                                            "$ref": "#/components/schemas/ApiKey"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/Unauthorized"
+                    },
+                    "405": {
+                        "$ref": "#/components/responses/MethodNotAllowed"
+                    },
+                    "429": {
+                        "$ref": "#/components/responses/RateLimited"
+                    },
+                    "502": {
+                        "description": "`key_create_failed`: retry.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "tp_live_ followed by 32 hex characters",
+                "description": "Create keys at https://tubepull.com/settings/api-keys."
+            }
+        },
+        "headers": {
+            "X-RateLimit-Limit": {
+                "description": "Requests allowed per hour for this key.",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "X-RateLimit-Remaining": {
+                "description": "Requests left in the current hour.",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "X-RateLimit-Reset": {
+                "description": "Unix time when the hourly window resets.",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "X-Credits-Remaining": {
+                "description": "Included download credits left this period.",
+                "schema": {
+                    "type": "integer"
+                }
+            }
+        },
+        "responses": {
+            "Unauthorized": {
+                "description": "`unauthorized`: missing or invalid API key.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                }
+            },
+            "MethodNotAllowed": {
+                "description": "`method_not_allowed`. The `Allow` header names the accepted method.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                },
+                "headers": {
+                    "Allow": {
+                        "description": "Accepted HTTP method.",
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "RateLimited": {
+                "description": "`rate_limited`: hourly request limit reached for this key.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Error"
+                        }
+                    }
+                },
+                "headers": {
+                    "Retry-After": {
+                        "description": "Seconds until the next request is allowed.",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            },
+            "ContentBlocked": {
+                "description": "`content_blocked_dmca`: the URL is blocked under a copyright takedown.",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/ContentBlockedError"
+                        }
+                    }
+                }
+            }
+        },
+        "schemas": {
+            "Error": {
+                "type": "object",
+                "required": [
+                    "success",
+                    "error"
+                ],
+                "properties": {
+                    "success": {
+                        "const": false
+                    },
+                    "error": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message"
+                        ],
+                        "properties": {
+                            "code": {
+                                "type": "string",
+                                "enum": [
+                                    "invalid_request",
+                                    "unsupported_platform",
+                                    "unauthorized",
+                                    "method_not_allowed",
+                                    "rate_limited",
+                                    "metadata_quota_exceeded",
+                                    "download_quota_exceeded",
+                                    "hard_cap_reached",
+                                    "not_found",
+                                    "content_blocked_dmca",
+                                    "metadata_unavailable",
+                                    "enqueue_failed",
+                                    "delivery_failed",
+                                    "key_create_failed"
+                                ]
+                            },
+                            "message": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            },
+            "ContentBlockedError": {
+                "type": "object",
+                "required": [
+                    "success",
+                    "error"
+                ],
+                "properties": {
+                    "success": {
+                        "const": false
+                    },
+                    "error": {
+                        "type": "object",
+                        "required": [
+                            "code",
+                            "message"
+                        ],
+                        "description": "The extra keys are omitted for silent takedown rules.",
+                        "properties": {
+                            "code": {
+                                "const": "content_blocked_dmca"
+                            },
+                            "message": {
+                                "type": "string"
+                            },
+                            "reason": {
+                                "const": "dmca_takedown"
+                            },
+                            "reference_id": {
+                                "type": "string"
+                            },
+                            "counter_notice_url": {
+                                "type": "string",
+                                "example": "/legal/dmca#counter"
+                            },
+                            "contact_email": {
+                                "type": "string",
+                                "format": "email"
+                            }
+                        }
+                    }
+                }
+            },
+            "DownloadRequest": {
+                "type": "object",
+                "required": [
+                    "url"
+                ],
+                "properties": {
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Public URL of a single video, post, clip or track."
+                    },
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "video",
+                            "audio"
+                        ],
+                        "default": "video",
+                        "description": "`audio` returns an MP3. Unknown values fall back to `video`."
+                    },
+                    "quality": {
+                        "type": "string",
+                        "enum": [
+                            "best",
+                            "2160",
+                            "1440",
+                            "1080",
+                            "720",
+                            "480",
+                            "360"
+                        ],
+                        "default": "best",
+                        "description": "Maximum height in pixels, or `best`. Unknown values fall back to `best`."
+                    }
+                }
+            },
+            "DownloadQueued": {
+                "type": "object",
+                "required": [
+                    "request_token",
+                    "status",
+                    "platform",
+                    "video_id",
+                    "format",
+                    "quality",
+                    "overage"
+                ],
+                "properties": {
+                    "request_token": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "status": {
+                        "const": "queued"
+                    },
+                    "platform": {
+                        "$ref": "#/components/schemas/Platform"
+                    },
+                    "video_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Platform video ID where TubePull parses one (YouTube); otherwise null."
+                    },
+                    "format": {
+                        "type": "string",
+                        "enum": [
+                            "video",
+                            "audio"
+                        ]
+                    },
+                    "quality": {
+                        "type": "string",
+                        "enum": [
+                            "best",
+                            "2160",
+                            "1440",
+                            "1080",
+                            "720",
+                            "480",
+                            "360"
+                        ]
+                    },
+                    "overage": {
+                        "type": "boolean",
+                        "description": "True when this job is billed past the monthly allowance."
+                    }
+                }
+            },
+            "JobStatus": {
+                "type": "object",
+                "required": [
+                    "status",
+                    "request_token",
+                    "video_id"
+                ],
+                "properties": {
+                    "status": {
+                        "type": "string",
+                        "enum": [
+                            "queued",
+                            "claimed",
+                            "running",
+                            "done",
+                            "failed"
+                        ]
+                    },
+                    "request_token": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{32}$"
+                    },
+                    "video_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Opaque ID TubePull stored for the job."
+                    },
+                    "download_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Present when status is done. Signed link to the finished file."
+                    },
+                    "expires_in": {
+                        "type": "integer",
+                        "description": "Present when status is done. Seconds the download_url stays valid.",
+                        "example": 3600
+                    },
+                    "file_size_bytes": {
+                        "type": "integer",
+                        "description": "Present when status is done."
+                    },
+                    "file_mime": {
+                        "type": "string",
+                        "description": "Present when status is done, e.g. video/mp4 or audio/mpeg."
+                    },
+                    "error": {
+                        "type": "string",
+                        "description": "Present when status is failed. Error bucket."
+                    },
+                    "message": {
+                        "type": "string",
+                        "description": "Present when status is failed. Human-readable reason."
+                    }
+                }
+            },
+            "Metadata": {
+                "type": "object",
+                "required": [
+                    "platform",
+                    "video_id",
+                    "title",
+                    "duration",
+                    "thumbnail",
+                    "url",
+                    "content_kind",
+                    "quality_selector"
+                ],
+                "properties": {
+                    "platform": {
+                        "$ref": "#/components/schemas/Platform"
+                    },
+                    "video_id": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "duration": {
+                        "type": "integer",
+                        "description": "Seconds; 0 when unknown."
+                    },
+                    "thumbnail": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "url": {
+                        "type": "string",
+                        "description": "The normalized URL TubePull will fetch."
+                    },
+                    "content_kind": {
+                        "type": "string",
+                        "enum": [
+                            "video",
+                            "reel",
+                            "image",
+                            "carousel",
+                            "story",
+                            "highlight",
+                            "audio"
+                        ]
+                    },
+                    "quality_selector": {
+                        "$ref": "#/components/schemas/QualitySelector"
+                    }
+                }
+            },
+            "QualitySelector": {
+                "type": "object",
+                "required": [
+                    "kind",
+                    "options",
+                    "audio_available",
+                    "shows_fps",
+                    "shows_bitrate",
+                    "auth_required",
+                    "supports_download_all",
+                    "items"
+                ],
+                "properties": {
+                    "kind": {
+                        "type": "string",
+                        "enum": [
+                            "video",
+                            "reel",
+                            "image",
+                            "carousel",
+                            "story",
+                            "highlight",
+                            "audio"
+                        ]
+                    },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/QualityOption"
+                        }
+                    },
+                    "audio_available": {
+                        "type": "boolean"
+                    },
+                    "shows_fps": {
+                        "type": "boolean"
+                    },
+                    "shows_bitrate": {
+                        "type": "boolean"
+                    },
+                    "auth_required": {
+                        "type": "boolean",
+                        "description": "True for stories and highlights, which need a linked account."
+                    },
+                    "supports_download_all": {
+                        "type": "boolean"
+                    },
+                    "items": {
+                        "type": "array",
+                        "description": "Carousel entries.",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": true
+                        }
+                    },
+                    "ext": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Image posts only."
+                    }
+                }
+            },
+            "QualityOption": {
+                "type": "object",
+                "required": [
+                    "value",
+                    "label"
+                ],
+                "additionalProperties": true,
+                "properties": {
+                    "value": {
+                        "type": "string",
+                        "description": "e.g. 1080, 720, audio, mp3, original."
+                    },
+                    "label": {
+                        "type": "string"
+                    },
+                    "height": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Credits": {
+                "type": "object",
+                "required": [
+                    "plan",
+                    "downloads",
+                    "metadata",
+                    "overage",
+                    "period_start",
+                    "period_end"
+                ],
+                "properties": {
+                    "plan": {
+                        "type": "string",
+                        "enum": [
+                            "free",
+                            "dev100",
+                            "studio500",
+                            "scale2000",
+                            "enterprise"
+                        ]
+                    },
+                    "downloads": {
+                        "$ref": "#/components/schemas/Allowance"
+                    },
+                    "metadata": {
+                        "$ref": "#/components/schemas/Allowance"
+                    },
+                    "overage": {
+                        "type": "object",
+                        "properties": {
+                            "downloads": {
+                                "type": "integer"
+                            },
+                            "cents": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    "period_start": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "period_end": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Allowance": {
+                "type": "object",
+                "required": [
+                    "limit",
+                    "used",
+                    "remaining"
+                ],
+                "properties": {
+                    "limit": {
+                        "type": "integer"
+                    },
+                    "used": {
+                        "type": "integer"
+                    },
+                    "remaining": {
+                        "type": "integer"
+                    }
+                }
+            },
+            "ApiKey": {
+                "type": "object",
+                "required": [
+                    "key",
+                    "key_prefix",
+                    "label",
+                    "created_at"
+                ],
+                "properties": {
+                    "key": {
+                        "type": "string",
+                        "pattern": "^tp_live_[0-9a-f]{32}$",
+                        "description": "Shown once; store it securely."
+                    },
+                    "key_prefix": {
+                        "type": "string"
+                    },
+                    "label": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "created_at": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    }
+                }
+            },
+            "Platform": {
+                "type": "string",
+                "description": "Lowercase platform slug.",
+                "examples": [
+                    "youtube",
+                    "tiktok",
+                    "facebook",
+                    "instagram",
+                    "reddit",
+                    "soundcloud",
+                    "vimeo",
+                    "twitter",
+                    "dailymotion",
+                    "bandcamp",
+                    "mixcloud",
+                    "twitch",
+                    "pinterest",
+                    "streamable"
+                ]
+            }
+        }
+    }
+}

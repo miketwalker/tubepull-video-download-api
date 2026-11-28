@@ -1,0 +1,2331 @@
+{
+  "item": [
+    {
+      "name": "Video",
+      "description": "Metadata, download jobs and job status.",
+      "item": [
+        {
+          "id": "c867a2e2-ecd1-4e39-bc8e-9ca7672cb746",
+          "name": "Read title, duration, thumbnail and the quality ladder for a URL",
+          "request": {
+            "name": "Read title, duration, thumbnail and the quality ladder for a URL",
+            "description": {
+              "content": "Consumes one metadata credit. No file is fetched. Unsupported URLs are rejected before a credit is spent.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "video",
+                "metadata"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) Public URL of a single video, post, clip or track.",
+                    "type": "text/plain"
+                  },
+                  "key": "url",
+                  "value": "<uri>"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "50f6d64d-9842-4d7f-85bc-336e8a0d6c92",
+              "name": "Metadata for the URL.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests allowed per hour for this key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current hour.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Unix time when the hourly window resets.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Included download credits left this period.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Credits-Remaining",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"data\": {\n    \"platform\": \"<string>\",\n    \"video_id\": \"<string,null>\",\n    \"title\": \"<string>\",\n    \"duration\": \"<integer>\",\n    \"thumbnail\": \"<string,null>\",\n    \"url\": \"<string>\",\n    \"content_kind\": \"video\",\n    \"quality_selector\": {\n      \"kind\": \"video\",\n      \"options\": [\n        {\n          \"value\": \"<string>\",\n          \"label\": \"<string>\",\n          \"height\": \"<integer,null>\"\n        },\n        {\n          \"value\": \"<string>\",\n          \"label\": \"<string>\",\n          \"height\": \"<integer,null>\"\n        }\n      ],\n      \"audio_available\": \"<boolean>\",\n      \"shows_fps\": \"<boolean>\",\n      \"shows_bitrate\": \"<boolean>\",\n      \"auth_required\": \"<boolean>\",\n      \"supports_download_all\": \"<boolean>\",\n      \"items\": [\n        {\n          \"key_0\": 5641,\n          \"key_1\": 1564.9046637053489,\n          \"key_2\": \"string\"\n        },\n        {\n          \"key_0\": 7616.5122844329835\n        }\n      ],\n      \"ext\": \"<string,null>\"\n    }\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "8509dd3d-677c-4bca-ac14-2a070a2d4583",
+              "name": "`invalid_request` (missing url) or `unsupported_platform` (URL not accepted; message explains why).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "b2500690-6e41-4a0b-99b9-658e57da9e7c",
+              "name": "`unauthorized`: missing or invalid API key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "a8fd6f8c-38e5-45f8-bb6f-f53743fd7780",
+              "name": "`metadata_quota_exceeded`: monthly metadata allowance used up.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "8ab65021-edbc-4b4e-b1d4-fd657e3a54c0",
+              "name": "`method_not_allowed`. The `Allow` header names the accepted method.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Method Not Allowed",
+              "code": 405,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Accepted HTTP method.",
+                    "type": "text/plain"
+                  },
+                  "key": "Allow",
+                  "value": "<string>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "c4081ea0-02a5-4cde-8037-caef3e0a7368",
+              "name": "`rate_limited`: hourly request limit reached for this key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds until the next request is allowed.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "f4317864-18c2-4ee9-ad46-6c7b5a0eb8e7",
+              "name": "`content_blocked_dmca`: the URL is blocked under a copyright takedown.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "code": 451,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"\",\n    \"message\": \"<string>\",\n    \"reason\": \"\",\n    \"reference_id\": \"<string>\",\n    \"counter_notice_url\": \"<string>\",\n    \"contact_email\": \"<email>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "17395cdf-acc3-4936-955f-79d6d84ccea7",
+              "name": "`metadata_unavailable`: the source could not be read right now.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "metadata"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) Public URL of a single video, post, clip or track.",
+                        "type": "text/plain"
+                      },
+                      "key": "url",
+                      "value": "<uri>"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Gateway",
+              "code": 502,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "6015f129-3cba-4aea-ba3b-c2c2fd782ff0",
+          "name": "Queue a download job",
+          "request": {
+            "name": "Queue a download job",
+            "description": {
+              "content": "Consumes one download credit when the job is queued. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "video",
+                "download"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "0786d9c2-f322-484f-bf91-b1b891aa865e",
+              "name": "Job queued. Poll `/video/status` with `request_token`.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Accepted",
+              "code": 202,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests allowed per hour for this key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current hour.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Unix time when the hourly window resets.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Included download credits left this period.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Credits-Remaining",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"data\": {\n    \"request_token\": \"193bd0208be3dc3a21803b78cd2bac6f\",\n    \"status\": \"\",\n    \"platform\": \"<string>\",\n    \"video_id\": \"<string,null>\",\n    \"format\": \"audio\",\n    \"quality\": \"best\",\n    \"overage\": \"<boolean>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "f2300074-69de-4b36-8ba8-c0180a5df68b",
+              "name": "`invalid_request` (missing url) or `unsupported_platform` (URL not accepted; message explains why). No credit is spent.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "a683f73c-7421-4c87-aa75-e244d707e454",
+              "name": "`unauthorized`: missing or invalid API key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "587fb54e-6dfd-467a-946d-b08ff88b0aef",
+              "name": "`download_quota_exceeded` (allowance used up, no overage on this plan) or `hard_cap_reached` (account overage cap reached).",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Payment Required",
+              "code": 402,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "cfd5b364-8d71-44e3-894d-61a980d428c3",
+              "name": "`method_not_allowed`. The `Allow` header names the accepted method.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Method Not Allowed",
+              "code": 405,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Accepted HTTP method.",
+                    "type": "text/plain"
+                  },
+                  "key": "Allow",
+                  "value": "<string>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "04bcd294-ff06-45f5-9508-0109e2f46cf7",
+              "name": "`rate_limited`: hourly request limit reached for this key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds until the next request is allowed.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "061a011f-3084-4b0a-aae1-16e86d6f32c2",
+              "name": "`content_blocked_dmca`: the URL is blocked under a copyright takedown.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 451,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"\",\n    \"message\": \"<string>\",\n    \"reason\": \"\",\n    \"reference_id\": \"<string>\",\n    \"counter_notice_url\": \"<string>\",\n    \"contact_email\": \"<email>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "42dc4fd3-af66-4a64-bbb2-e5345787386e",
+              "name": "`enqueue_failed`: the job could not be queued; retry.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "download"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"url\": \"<uri>\",\n  \"format\": \"video\",\n  \"quality\": \"best\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Gateway",
+              "code": 502,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j && j.success && j.data && j.data.request_token) { pm.collectionVariables.set('requestToken', j.data.request_token); }"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "fe4a674f-9701-403f-94af-98c2ffa6b44e",
+          "name": "Poll a download job",
+          "request": {
+            "name": "Poll a download job",
+            "description": {
+              "content": "Free to call. Returns `queued`, `claimed` or `running` while the job runs, `done` with a signed `download_url`, or `failed` with an error bucket and message.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "video",
+                "status"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "(Required) `request_token` from `POST /video/download`.",
+                    "type": "text/plain"
+                  },
+                  "key": "token",
+                  "value": "{{requestToken}}"
+                }
+              ],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "ce3e1f34-2a7f-4c29-b462-8991fe3dde65",
+              "name": "Current job state.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests allowed per hour for this key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current hour.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Unix time when the hourly window resets.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Included download credits left this period.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Credits-Remaining",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"data\": {\n    \"status\": \"done\",\n    \"request_token\": \"cbc401037dd06e585d7a31835abfd38f\",\n    \"video_id\": \"<string,null>\",\n    \"download_url\": \"<uri>\",\n    \"expires_in\": \"<integer>\",\n    \"file_size_bytes\": \"<integer>\",\n    \"file_mime\": \"<string>\",\n    \"error\": \"<string>\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "855eb7cd-c6ba-4355-8d97-dbd4b4504762",
+              "name": "`invalid_request`: missing or malformed token.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "1bdb106f-25bc-4bd4-b381-1495d9fba85d",
+              "name": "`unauthorized`: missing or invalid API key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "87a41c16-5cb7-4500-8762-aa69c85b38d3",
+              "name": "`not_found`: no job with that token for this account.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "3de17433-d021-431e-a539-bbf82f038eac",
+              "name": "`method_not_allowed`. The `Allow` header names the accepted method.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Method Not Allowed",
+              "code": 405,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Accepted HTTP method.",
+                    "type": "text/plain"
+                  },
+                  "key": "Allow",
+                  "value": "<string>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "a2922473-507e-4b3a-ba4c-fcc156213544",
+              "name": "`rate_limited`: hourly request limit reached for this key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds until the next request is allowed.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "34652e54-fa3e-47b6-a8d0-d4a4b79c2fb1",
+              "name": "`content_blocked_dmca`: the URL is blocked under a copyright takedown.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "code": 451,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"\",\n    \"message\": \"<string>\",\n    \"reason\": \"\",\n    \"reference_id\": \"<string>\",\n    \"counter_notice_url\": \"<string>\",\n    \"contact_email\": \"<email>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "89018351-d9d0-4b0c-8433-e06f63d2851f",
+              "name": "`delivery_failed`: the file is no longer available; request a fresh download.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "video",
+                    "status"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [
+                    {
+                      "disabled": false,
+                      "description": {
+                        "content": "(Required) `request_token` from `POST /video/download`.",
+                        "type": "text/plain"
+                      },
+                      "key": "token",
+                      "value": "2411e61e6560d51a703a18d00dca9082"
+                    }
+                  ],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Bad Gateway",
+              "code": 502,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "description": "Credits and API keys.",
+      "item": [
+        {
+          "id": "80b05291-85fe-4708-8ce7-ce4b33c8dfc0",
+          "name": "Current billing-period allowance and usage",
+          "request": {
+            "name": "Current billing-period allowance and usage",
+            "description": {
+              "content": "Does not consume a credit.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "credits"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "body": {},
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "01d07784-aa0f-4984-b854-69372dadc81c",
+              "name": "Plan, allowances, usage and period window.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests allowed per hour for this key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current hour.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Unix time when the hourly window resets.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Included download credits left this period.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Credits-Remaining",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"data\": {\n    \"plan\": \"free\",\n    \"downloads\": {\n      \"limit\": \"<integer>\",\n      \"used\": \"<integer>\",\n      \"remaining\": \"<integer>\"\n    },\n    \"metadata\": {\n      \"limit\": \"<integer>\",\n      \"used\": \"<integer>\",\n      \"remaining\": \"<integer>\"\n    },\n    \"overage\": {\n      \"downloads\": \"<integer>\",\n      \"cents\": \"<integer>\"\n    },\n    \"period_start\": \"<string,null>\",\n    \"period_end\": \"<string,null>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "a83c178b-935e-481f-b992-ac36ff138a1f",
+              "name": "`unauthorized`: missing or invalid API key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "d19bb67a-e80c-467d-a900-17926f1252e6",
+              "name": "`method_not_allowed`. The `Allow` header names the accepted method.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Method Not Allowed",
+              "code": 405,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Accepted HTTP method.",
+                    "type": "text/plain"
+                  },
+                  "key": "Allow",
+                  "value": "<string>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "90815bcc-9371-4dfb-8f0d-699da97dc181",
+              "name": "`rate_limited`: hourly request limit reached for this key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "credits"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "GET",
+                "body": {}
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds until the next request is allowed.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        },
+        {
+          "id": "be671959-da85-4418-b415-0c0f951a9672",
+          "name": "Create another API key for this account",
+          "request": {
+            "name": "Create another API key for this account",
+            "description": {
+              "content": "Requires an existing valid key. The raw key is returned once and never stored.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "auth",
+                "key"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"<string>\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "auth": null
+          },
+          "response": [
+            {
+              "id": "c6b4a747-a781-496e-bedf-13b5ee169bbe",
+              "name": "Key created.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "key"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests allowed per hour for this key.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Limit",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Requests left in the current hour.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Remaining",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Unix time when the hourly window resets.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-RateLimit-Reset",
+                  "value": "<integer>"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Included download credits left this period.",
+                    "type": "text/plain"
+                  },
+                  "key": "X-Credits-Remaining",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"data\": {\n    \"key\": \"tp_live_REPLACE_WITH_YOUR_KEY\",\n    \"key_prefix\": \"<string>\",\n    \"label\": \"<string,null>\",\n    \"created_at\": \"<string,null>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "c5e60299-377a-43c2-b90c-66cc0ab0b00a",
+              "name": "`unauthorized`: missing or invalid API key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "key"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "53c15c5f-c65c-461e-8ba3-98b890ae9445",
+              "name": "`method_not_allowed`. The `Allow` header names the accepted method.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "key"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Method Not Allowed",
+              "code": 405,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Accepted HTTP method.",
+                    "type": "text/plain"
+                  },
+                  "key": "Allow",
+                  "value": "<string>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "0efc6f48-1bb2-4d03-803c-26561f1ae128",
+              "name": "`rate_limited`: hourly request limit reached for this key.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "key"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "disabled": false,
+                  "description": {
+                    "content": "Seconds until the next request is allowed.",
+                    "type": "text/plain"
+                  },
+                  "key": "Retry-After",
+                  "value": "<integer>"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "id": "9ae99914-6154-47b8-80b9-ba47899a9eb4",
+              "name": "`key_create_failed`: retry.",
+              "originalRequest": {
+                "url": {
+                  "path": [
+                    "auth",
+                    "key"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": {
+                      "content": "Added as a part of security scheme: bearer",
+                      "type": "text/plain"
+                    },
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"label\": \"<string>\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Gateway",
+              "code": 502,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": \"\",\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"<string>\"\n  }\n}",
+              "cookie": [],
+              "_postman_previewlanguage": "json"
+            }
+          ],
+          "event": [],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          }
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "type": "any",
+        "value": "{{apiKey}}",
+        "key": "token"
+      }
+    ]
+  },
+  "event": [],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://tubepull.com/api/v1"
+    },
+    {
+      "key": "requestToken",
+      "value": ""
+    }
+  ],
+  "info": {
+    "_postman_id": "f034a97d-588c-4713-91ce-49d5f24aecfb",
+    "name": "TubePull Developer API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": {
+      "content": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, Reddit, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 50 metadata calls / month. No downloads or overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.\n\nSet `apiKey` in the TubePull environment (create keys at https://tubepull.com/settings/api-keys). Docs: https://tubepull.com/developers/docs",
+      "type": "text/markdown"
+    }
+  }
+}

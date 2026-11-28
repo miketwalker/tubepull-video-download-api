@@ -1,0 +1,8 @@
+node_modules/
+dist/
+downloads/
+__pycache__/
+*.pyc
+.venv/
+*.part
+.env

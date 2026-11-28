@@ -102,6 +102,9 @@ STATE = State()
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "TubePullMock/1.0"
+    # HTTP/1.1 keep-alive like the real API; Node 22 fetch (undici) asserts when
+    # an HTTP/1.0 server closes the socket right after a pooled response.
+    protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt: str, *args) -> None:  # quiet by default
         if os.environ.get("MOCK_VERBOSE"):

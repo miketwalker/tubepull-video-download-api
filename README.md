@@ -50,6 +50,11 @@ The free **Sandbox** plan covers the metadata endpoint (50 calls a month), so yo
 
 If you'd rather use a client library, see the official [Python SDK](https://github.com/miketwalker/tubepull-python) and [Node.js/TypeScript SDK](https://github.com/miketwalker/tubepull-node).
 
+```bash
+pip install tubepull        # Python 3.10+ (PyPI)
+npm install tubepull-api    # Node.js 18+ (npm)
+```
+
 Every example reads `TUBEPULL_API_KEY` from the environment. `TUBEPULL_API_BASE` and `TUBEPULL_POLL_INTERVAL` are optional and are mainly used to point the examples at the mock server in [`tests/`](tests).
 
 ## Supported platforms

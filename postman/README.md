@@ -1,6 +1,6 @@
 # Postman collection
 
-Import both files into Postman:
+The same collection is published in the public [TubePull Developer API workspace](https://www.postman.com/tubepull/tubepull-developer-api/overview) on Postman, where you can fork it directly. To use the files here instead, import both into Postman:
 
 - [`TubePull-Developer-API.postman_collection.json`](TubePull-Developer-API.postman_collection.json): the five v1 endpoints (metadata, download, status, credits, key creation), using bearer auth from `{{apiKey}}`.
 - [`TubePull.postman_environment.json`](TubePull.postman_environment.json): sets `baseUrl` to `https://tubepull.com/api/v1` and `apiKey` to a placeholder.

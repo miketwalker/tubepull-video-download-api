@@ -185,6 +185,7 @@ Only download content you own, have permission or a licence to use, or that is i
 - [API reference](https://tubepull.com/developers/docs)
 - [OpenAPI 3.1 spec](https://tubepull.com/developers/openapi.json) (copy in [`openapi/`](openapi))
 - [Postman collection](postman), also in the public [TubePull Developer API Postman workspace](https://www.postman.com/tubepull/tubepull-developer-api/overview)
+- [TubePull on RapidAPI Hub](https://rapidapi.com/tubepull-tubepull-default/api/tubepull-video-download), if you'd rather subscribe and pay through RapidAPI
 - SDKs: [tubepull-python](https://github.com/miketwalker/tubepull-python) and [tubepull-node](https://github.com/miketwalker/tubepull-node)
 - Tutorial: [Python video download API for TikTok, Instagram, Reddit and X](https://tubepull.com/blog/download-social-videos-python-rest-api)
 - Tutorial: [Node.js video download API in TypeScript](https://tubepull.com/blog/download-social-videos-nodejs-typescript-api)

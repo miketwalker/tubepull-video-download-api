@@ -8,7 +8,7 @@ full queue -> poll -> download flow plus the error handling:
   3. Instagram   -> job finishes as failed/private_video, skipped
   4. YouTube     -> saved
   5. X           -> 402 download_quota_exceeded (mock has 3 credits), batch stops
-  6. Reddit      -> never queued
+  6. Twitch      -> never queued
 
 Then an audio run (format=audio -> .mp3), and for Node the S3 upload example
 when a local S3 stand-in (moto_server) is available.
@@ -44,7 +44,7 @@ BATCH = [
     "https://www.instagram.com/reel/PRIVATE_POST/",
     "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
     "https://x.com/USER/status/1234567890123456789",
-    "https://www.reddit.com/r/SUBREDDIT/comments/POST_ID/title/",
+    "https://www.twitch.tv/videos/2109876543",
 ]
 AUDIO_URL = "https://soundcloud.com/artist/track"
 
@@ -143,7 +143,7 @@ def assert_batch(lang: str, workdir: Path) -> str:
     check(not list((run_dir / "downloads").glob("*.part")), f"{lang}: left a .part file", out)
 
     queued = [e for e in entries if e["path"] == "/api/v1/video/download"]
-    check(len(queued) == 5, f"{lang}: expected 5 queue calls (Reddit skipped after 402), got {len(queued)}", out)
+    check(len(queued) == 5, f"{lang}: expected 5 queue calls (Twitch skipped after 402), got {len(queued)}", out)
     fetches = [e for e in entries if e["path"].startswith("/files/")]
     check(len(fetches) == 2, f"{lang}: expected 2 file fetches, got {len(fetches)}", out)
     check(not any(e["has_auth"] for e in fetches), f"{lang}: sent the API key to the signed link", out)

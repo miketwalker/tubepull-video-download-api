@@ -43,7 +43,6 @@ PLATFORM_HOSTS = {
     "tiktok": ("tiktok.com",),
     "instagram": ("instagram.com",),
     "twitter": ("x.com", "twitter.com", "t.co"),
-    "reddit": ("reddit.com", "redd.it"),
     "twitch": ("twitch.tv",),
     "facebook": ("facebook.com", "fb.watch"),
     "vimeo": ("vimeo.com",),

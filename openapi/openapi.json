@@ -4,7 +4,7 @@
         "title": "TubePull Developer API",
         "version": "1.0.0",
         "summary": "Turn a public video or audio URL into a finished MP4 or MP3 file on a signed download link.",
-        "description": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, Reddit, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 50 metadata calls / month. No downloads or overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.",
+        "description": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 50 metadata calls / month. No downloads or overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.\n\nPolling `GET /video/status` for a job your account queued does not count against the hourly request limit; those polls use a separate per-key limit of 60x the plan's hourly request limit.",
         "termsOfService": "https://tubepull.com/legal/terms",
         "contact": {
             "name": "TubePull",
@@ -43,7 +43,7 @@
                 ],
                 "operationId": "getVideoMetadata",
                 "summary": "Read title, duration, thumbnail and the quality ladder for a URL",
-                "description": "Consumes one metadata credit. No file is fetched. Unsupported URLs are rejected before a credit is spent.",
+                "description": "Consumes one metadata credit only when the lookup succeeds; failed lookups are not charged. No file is fetched. Unsupported URLs are rejected before a credit is spent.",
                 "parameters": [
                     {
                         "name": "url",
@@ -54,7 +54,7 @@
                             "type": "string",
                             "format": "uri"
                         },
-                        "example": "https://www.tiktok.com/@user/video/7123456789012345678"
+                        "example": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
                     }
                 ],
                 "responses": {
@@ -120,6 +120,16 @@
                     "405": {
                         "$ref": "#/components/responses/MethodNotAllowed"
                     },
+                    "422": {
+                        "description": "`video_unavailable`: the video is private, removed, region- or age-restricted, or otherwise not publicly readable. No credit is spent.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
                     "429": {
                         "$ref": "#/components/responses/RateLimited"
                     },
@@ -127,7 +137,7 @@
                         "$ref": "#/components/responses/ContentBlocked"
                     },
                     "502": {
-                        "description": "`metadata_unavailable`: the source could not be read right now.",
+                        "description": "`metadata_unavailable`: the source could not be read right now. No credit is spent.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -146,7 +156,7 @@
                 ],
                 "operationId": "queueVideoDownload",
                 "summary": "Queue a download job",
-                "description": "Consumes one download credit when the job is queued. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
+                "description": "Consumes one download credit when the job is queued, kept only if the download succeeds: a failed job gets its credit back and is never billed as overage. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -155,7 +165,7 @@
                                 "$ref": "#/components/schemas/DownloadRequest"
                             },
                             "example": {
-                                "url": "https://www.reddit.com/r/videos/comments/abc123/some_title/",
+                                "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
                                 "format": "video",
                                 "quality": "1080"
                             }
@@ -237,7 +247,7 @@
                         "$ref": "#/components/responses/ContentBlocked"
                     },
                     "502": {
-                        "description": "`enqueue_failed`: the job could not be queued; retry.",
+                        "description": "`enqueue_failed`: the job could not be queued; retry. No credit is spent.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -256,7 +266,7 @@
                 ],
                 "operationId": "getVideoStatus",
                 "summary": "Poll a download job",
-                "description": "Free to call. Returns `queued`, `claimed` or `running` while the job runs, `done` with a signed `download_url`, or `failed` with an error bucket and message.",
+                "description": "Free to call. Polls for a job your account queued do not count against the hourly request limit; they use a separate per-key status-poll limit reported in the `X-PollLimit-*` headers, and exceeding it returns `429` with `Retry-After`. A malformed or unknown token counts as a normal request. Returns `queued`, `claimed` or `running` while the job runs, `done` with a signed `download_url`, or `failed` with an error bucket and message.",
                 "parameters": [
                     {
                         "name": "token",
@@ -284,6 +294,15 @@
                             },
                             "X-Credits-Remaining": {
                                 "$ref": "#/components/headers/X-Credits-Remaining"
+                            },
+                            "X-PollLimit-Limit": {
+                                "$ref": "#/components/headers/X-PollLimit-Limit"
+                            },
+                            "X-PollLimit-Remaining": {
+                                "$ref": "#/components/headers/X-PollLimit-Remaining"
+                            },
+                            "X-PollLimit-Reset": {
+                                "$ref": "#/components/headers/X-PollLimit-Reset"
                             }
                         },
                         "content": {
@@ -333,7 +352,22 @@
                         "$ref": "#/components/responses/MethodNotAllowed"
                     },
                     "429": {
-                        "$ref": "#/components/responses/RateLimited"
+                        "description": "`rate_limited`: the status-poll limit for this key, or for a malformed or unknown token the hourly request limit, was reached.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        },
+                        "headers": {
+                            "Retry-After": {
+                                "description": "Seconds until the next request is allowed.",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        }
                     },
                     "451": {
                         "$ref": "#/components/responses/ContentBlocked"
@@ -526,6 +560,24 @@
                 "schema": {
                     "type": "integer"
                 }
+            },
+            "X-PollLimit-Limit": {
+                "description": "Status polls allowed per hour for this key.",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "X-PollLimit-Remaining": {
+                "description": "Status polls left in the current hour.",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            "X-PollLimit-Reset": {
+                "description": "Unix time when the status-poll window next frees a slot.",
+                "schema": {
+                    "type": "integer"
+                }
             }
         },
         "responses": {
@@ -610,6 +662,7 @@
                                     "invalid_request",
                                     "unsupported_platform",
                                     "unauthorized",
+                                    "forbidden",
                                     "method_not_allowed",
                                     "rate_limited",
                                     "metadata_quota_exceeded",
@@ -617,6 +670,7 @@
                                     "hard_cap_reached",
                                     "not_found",
                                     "content_blocked_dmca",
+                                    "video_unavailable",
                                     "metadata_unavailable",
                                     "enqueue_failed",
                                     "delivery_failed",
@@ -977,6 +1031,7 @@
                         "type": "string",
                         "enum": [
                             "free",
+                            "apify_free",
                             "dev100",
                             "studio500",
                             "scale2000",
@@ -1072,7 +1127,6 @@
                     "tiktok",
                     "facebook",
                     "instagram",
-                    "reddit",
                     "soundcloud",
                     "vimeo",
                     "twitter",

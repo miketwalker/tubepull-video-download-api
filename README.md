@@ -1,6 +1,6 @@
 # TubePull Video Download API: examples
 
-The [TubePull Developer API](https://tubepull.com/developers) turns a YouTube, TikTok, Instagram, X, Reddit, Twitch, Facebook, Vimeo or SoundCloud URL into a finished MP4 or MP3 on a signed download link. You send a URL, poll the job, and get the file. You don't run yt-dlp, FFmpeg or proxies yourself.
+The [TubePull Developer API](https://tubepull.com/developers) turns a YouTube, TikTok, Instagram, X, Twitch, Facebook, Vimeo or SoundCloud URL into a finished MP4 or MP3 on a signed download link. You send a URL, poll the job, and get the file. You don't run yt-dlp, FFmpeg or proxies yourself.
 
 This repo has runnable examples in **curl, Python, Node.js/TypeScript, PHP and Go**, a copy of the **OpenAPI 3.1 spec**, a **Postman collection**, and a mock server that CI uses to test every example end to end.
 
@@ -48,7 +48,7 @@ The free **Sandbox** plan covers the metadata endpoint (50 calls a month), so yo
 | [`examples/php`](examples/php) | PHP 8.1+ with ext-curl: the same flow as a command-line script |
 | [`examples/go`](examples/go) | Go standard library only: the same flow as a small CLI |
 
-If you'd rather use a client library, see the official [Python SDK](https://github.com/miketwalker/tubepull-python) and [Node.js/TypeScript SDK](https://github.com/miketwalker/tubepull-node).
+If you'd rather use a client library, see the official [Python SDK on PyPI](https://pypi.org/project/tubepull/) ([source](https://github.com/miketwalker/tubepull-python)) and [Node.js/TypeScript SDK on npm](https://www.npmjs.com/package/tubepull-api) ([source](https://github.com/miketwalker/tubepull-node)).
 
 ```bash
 pip install tubepull        # Python 3.10+ (PyPI)
@@ -59,13 +59,12 @@ Every example reads `TUBEPULL_API_KEY` from the environment. `TUBEPULL_API_BASE`
 
 ## Supported platforms
 
-The API accepts public URLs from YouTube, TikTok, Facebook, Instagram, Reddit, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest and Streamable. The platform guides list accepted URL formats, quirks and sample responses:
+The API accepts public URLs from YouTube, TikTok, Facebook, Instagram, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest and Streamable. The platform guides list accepted URL formats, quirks and sample responses:
 
 - [YouTube download API](https://tubepull.com/developers/youtube-download-api): watch, Shorts, live and youtu.be links; MP4 up to 4K or MP3.
 - [TikTok download API](https://tubepull.com/developers/tiktok-download-api): MP4 without the overlay, MP3 sounds, short links.
 - [Instagram download API](https://tubepull.com/developers/instagram-download-api): Reels, posts and carousels. Stories and highlights need a one-time account link.
 - [Twitter / X video download API](https://tubepull.com/developers/twitter-video-download-api): x.com, twitter.com and t.co links, with audio.
-- [Reddit video download API](https://tubepull.com/developers/reddit-video-download-api): v.redd.it video and audio merged into one MP4. Needs a one-time Reddit account link.
 - [Twitch download API](https://tubepull.com/developers/twitch-download-api): past broadcasts and clips to MP4 or MP3.
 - [Facebook video download API](https://tubepull.com/developers/facebook-video-download-api): Reels, Watch, fb.watch and share links to MP4.
 - [Audio extraction API](https://tubepull.com/developers/audio-extraction-api): any supported link to MP3, for Whisper and speech-to-text.
@@ -186,8 +185,9 @@ Only download content you own, have permission or a licence to use, or that is i
 - [OpenAPI 3.1 spec](https://tubepull.com/developers/openapi.json) (copy in [`openapi/`](openapi))
 - [Postman collection](postman), also in the public [TubePull Developer API Postman workspace](https://www.postman.com/tubepull/tubepull-developer-api/overview)
 - [TubePull on RapidAPI Hub](https://rapidapi.com/tubepull-tubepull-default/api/tubepull-video-download), if you'd rather subscribe and pay through RapidAPI
-- SDKs: [tubepull-python](https://github.com/miketwalker/tubepull-python) and [tubepull-node](https://github.com/miketwalker/tubepull-node)
-- Tutorial: [Python video download API for TikTok, Instagram, Reddit and X](https://tubepull.com/blog/download-social-videos-python-rest-api)
+- [TubePull Actor on Apify Store](https://apify.com/tubepull/video-downloader), if you'd rather run pay-per-event on Apify
+- SDKs: [`tubepull` on PyPI](https://pypi.org/project/tubepull/) ([source](https://github.com/miketwalker/tubepull-python)) and [`tubepull-api` on npm](https://www.npmjs.com/package/tubepull-api) ([source](https://github.com/miketwalker/tubepull-node))
+- Tutorial: [Python video download API over REST](https://tubepull.com/blog/download-social-videos-python-rest-api)
 - Tutorial: [Node.js video download API in TypeScript](https://tubepull.com/blog/download-social-videos-nodejs-typescript-api)
 - [What to build with a video download API: 6 production use cases](https://tubepull.com/blog/video-download-api-use-cases-for-developers)
 - [Best video download APIs in 2026, compared](https://tubepull.com/blog/best-video-download-apis-compared-2026)

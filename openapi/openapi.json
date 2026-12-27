@@ -4,7 +4,7 @@
         "title": "TubePull Developer API",
         "version": "1.0.0",
         "summary": "Turn a public video or audio URL into a finished MP4 or MP3 file on a signed download link.",
-        "description": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 50 metadata calls / month. No downloads or overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.\n\nPolling `GET /video/status` for a job your account queued does not count against the hourly request limit; those polls use a separate per-key limit of 60x the plan's hourly request limit.",
+        "description": "Queue a download with `POST /video/download`, poll `GET /video/status` until `status` is `done`, then fetch the file from `download_url` (signed, valid for `expires_in` seconds). Supported platforms: YouTube, TikTok, Facebook, Instagram, SoundCloud, Vimeo, Twitter / X, Dailymotion, Bandcamp, Mixcloud, Twitch, Pinterest, Streamable.\n\nEvery response is JSON in one envelope: `{\"success\": true, \"data\": {...}}` or `{\"success\": false, \"error\": {\"code\": \"...\", \"message\": \"...\"}}`.\n\nPlans:\n- **Sandbox** ($0/month): 3 one-time trial downloads + 50 metadata calls / month. No overage; no card required. 10 requests/hour.\n- **Dev 100** ($19/month): 100 downloads + 500 metadata calls / month. Overage $0.25 / download. 30 requests/hour.\n- **Studio 500** ($59/month): 500 downloads + 2,500 metadata calls / month. Overage $0.18 / download. 60 requests/hour.\n- **Scale 2000** ($149/month): 2,000 downloads + 10,000 metadata calls / month. Overage $0.12 / download. 120 requests/hour.\n- **Enterprise**: custom volume, contact sales.\n\nPolling `GET /video/status` for a job your account queued does not count against the hourly request limit; those polls use a separate per-key limit of 60x the plan's hourly request limit.",
         "termsOfService": "https://tubepull.com/legal/terms",
         "contact": {
             "name": "TubePull",
@@ -156,7 +156,7 @@
                 ],
                 "operationId": "queueVideoDownload",
                 "summary": "Queue a download job",
-                "description": "Consumes one download credit when the job is queued, kept only if the download succeeds: a failed job gets its credit back and is never billed as overage. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
+                "description": "Consumes one download credit when the job is queued, kept only if the download succeeds: a failed job gets its credit back and is never billed as overage. The free Sandbox includes 3 one-time trial downloads for accounts with a verified email. Past the monthly allowance, paid plans are billed at the overage rate (`overage: true`) unless the account's overage cap is reached. JSON or form-encoded bodies are accepted.",
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -228,7 +228,7 @@
                         "$ref": "#/components/responses/Unauthorized"
                     },
                     "402": {
-                        "description": "`download_quota_exceeded` (allowance used up, no overage on this plan) or `hard_cap_reached` (account overage cap reached).",
+                        "description": "`download_quota_exceeded` (allowance or Sandbox trial used up, or Sandbox email not verified; no overage on this plan) or `hard_cap_reached` (account overage cap reached).",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -392,7 +392,7 @@
                 ],
                 "operationId": "getCredits",
                 "summary": "Current billing-period allowance and usage",
-                "description": "Does not consume a credit.",
+                "description": "Does not consume a credit. On the Sandbox, `downloads` is the one-time trial, which does not renew; `metadata` renews 30 days after `period_start`.",
                 "responses": {
                     "200": {
                         "description": "Plan, allowances, usage and period window.",
@@ -556,7 +556,7 @@
                 }
             },
             "X-Credits-Remaining": {
-                "description": "Included download credits left this period.",
+                "description": "Included download credits left this period, or trial downloads left on the Sandbox.",
                 "schema": {
                     "type": "integer"
                 }

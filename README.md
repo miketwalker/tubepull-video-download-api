@@ -36,7 +36,7 @@ done                  ->  download_url (signed, expires in 1 hour)  ->  GET the 
    curl -L -o video.mp4 "DOWNLOAD_URL"
    ```
 
-The free **Sandbox** plan covers the metadata endpoint (50 calls a month), so you can test URLs without a card. Downloads start on the Dev 100 plan. See [Pricing](#pricing).
+The free **Sandbox** plan includes 3 one-time trial downloads (once your email is verified) and 50 metadata calls a month, no card required. Monthly downloads start on the Dev 100 plan. See [Pricing](#pricing).
 
 ## Examples
 
@@ -146,7 +146,7 @@ Rate limits are per key, over a rolling hour, and every request counts, includin
 
 | Plan | Price | Downloads / month | Metadata calls / month | Requests / hour | Overage |
 |---|---|---|---|---|---|
-| Sandbox | Free | 0 | 50 | 10 | None (hard stop) |
+| Sandbox | Free | 3, one time | 50 | 10 | None (hard stop) |
 | Dev 100 | $19/mo | 100 | 500 | 30 | $0.25 / download |
 | Studio 500 | $59/mo | 500 | 2,500 | 60 | $0.18 / download |
 | Scale 2000 | $149/mo | 2,000 | 10,000 | 120 | $0.12 / download |

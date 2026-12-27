@@ -392,7 +392,7 @@
                 ],
                 "operationId": "getCredits",
                 "summary": "Current billing-period allowance and usage",
-                "description": "Does not consume a credit. On the Sandbox, `downloads` is the one-time trial, which does not renew.",
+                "description": "Does not consume a credit. On the Sandbox, `downloads` is the one-time trial, which does not renew; `metadata` renews 30 days after `period_start`.",
                 "responses": {
                     "200": {
                         "description": "Plan, allowances, usage and period window.",
